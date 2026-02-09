@@ -213,6 +213,7 @@ hook.Add("PlayerSwitchWeapon", "SeatWeaponizer.Blacklist", function(ply, oldWeap
 end)
 
 if CLIENT then
+    local enabled = CreateConVar("cl_seat_weaponizer", 0, FCVAR_ARCHIVE, "Enables/disables weapons being allowed in vehicles.", 0, 1)
     local eGetOwner = ENTITY.GetOwner
     local pGetVehicle = PLAYER.GetVehicle
     local eGetParent = ENTITY.GetParent
@@ -253,7 +254,7 @@ else
     local pSetAllowWeaponsInVehicle = PLAYER.SetAllowWeaponsInVehicle
 
     hook.Add("PlayerEnteredVehicle", "SeatWeaponizer.Enable", function(ply, veh, role)
-        if !enabled:GetBool() then
+        if !enabled:GetBool() or ply:GetInfoNum("cl_seat_weaponizer", 0) ~= 1 then
             return
         end
 
